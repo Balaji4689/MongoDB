@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MongoDB — Complete Interview Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #151820;
+    --surface2: #1c2030;
+    --border: #252a3a;
+    --border2: #2e3550;
+    --green: #00d084;
+    --green-dim: #00d08422;
+    --green-text: #00ff9d;
+    --amber: #f5a623;
+    --amber-dim: #f5a62318;
+    --blue: #4a9eff;
+    --blue-dim: #4a9eff18;
+    --red: #ff5c5c;
+    --red-dim: #ff5c5c18;
+    --purple: #a78bfa;
+    --purple-dim: #a78bfa18;
+    --text: #e4e8f0;
+    --text2: #8b92a8;
+    --text3: #555e78;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* LAYOUT */
+  .wrapper { display: flex; min-height: 100vh; }
+
+  nav {
+    width: 260px;
+    min-width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 2rem 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border2) transparent;
+  }
+
+  nav .logo {
+    padding: 0 1.5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+  nav .logo h1 {
+    font-size: 13px;
+    font-family: var(--mono);
+    color: var(--green-text);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  nav .logo p {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: var(--mono);
+    margin-top: 3px;
+  }
+
+  nav ul { list-style: none; padding: 0 0.75rem; }
+  nav ul li a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    color: var(--text2);
+    transition: all 0.15s;
+    font-family: var(--mono);
+  }
+  nav ul li a:hover { background: var(--surface2); color: var(--text); }
+  nav ul li a .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border2);
+    flex-shrink: 0;
+  }
+  nav ul li a.active { background: var(--green-dim); color: var(--green-text); }
+  nav ul li a.active .dot { background: var(--green); }
+  nav .nav-group { font-size: 10px; font-family: var(--mono); color: var(--text3); text-transform: uppercase; letter-spacing: 0.12em; padding: 1rem 1.5rem 0.4rem; }
+
+  main { flex: 1; padding: 3rem 4rem; max-width: 900px; }
+
+  /* SECTIONS */
+  section { margin-bottom: 5rem; scroll-margin-top: 2rem; }
+
+  .section-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+  }
+  .tag-green { background: var(--green-dim); color: var(--green-text); }
+  .tag-amber { background: var(--amber-dim); color: var(--amber); }
+  .tag-blue { background: var(--blue-dim); color: var(--blue); }
+  .tag-red { background: var(--red-dim); color: var(--red); }
+  .tag-purple { background: var(--purple-dim); color: var(--purple); }
+
+  h2 {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin: 1.75rem 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h3::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 16px;
+    background: var(--green);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .section-intro {
+    color: var(--text2);
+    font-size: 14px;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 10px;
+    font-family: var(--mono);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .badge-g { background: var(--green-dim); color: var(--green-text); }
+  .badge-a { background: var(--amber-dim); color: var(--amber); }
+  .badge-r { background: var(--red-dim); color: var(--red); }
+  .badge-b { background: var(--blue-dim); color: var(--blue); }
+  .badge-p { background: var(--purple-dim); color: var(--purple); }
+
+  ul.notes {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  ul.notes li {
+    font-size: 13.5px;
+    color: var(--text2);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.65;
+  }
+  ul.notes li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--text3);
+    font-size: 11px;
+    top: 3px;
+  }
+  ul.notes li strong { color: var(--text); font-weight: 500; }
+  ul.notes li code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--surface2);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--green-text);
+  }
+
+  /* CODE BLOCKS */
+  .code-wrap {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    margin: 1rem 0;
+    overflow: hidden;
+  }
+  .code-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    padding: 8px 14px 6px;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  pre {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: #c9d1e0;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    line-height: 1.7;
+    white-space: pre;
+  }
+  .kw { color: #569cd6; }
+  .fn { color: #dcdcaa; }
+  .str { color: #ce9178; }
+  .num { color: #b5cea8; }
+  .cmt { color: #6a9955; font-style: italic; }
+  .op { color: #4ec9b0; }
+  .prop { color: #9cdcfe; }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 1rem 0;
+  }
+  .compare-table th {
+    text-align: left;
+    padding: 10px 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--border2);
+    background: var(--surface2);
+  }
+  .compare-table td {
+    padding: 9px 14px;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare-table td:first-child { color: var(--text); font-weight: 500; }
+  .compare-table tr:last-child td { border-bottom: none; }
+
+  /* PIPELINE VISUAL */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .pipe-stage {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--green-text);
+  }
+  .pipe-arrow { color: var(--text3); font-size: 13px; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } main { padding: 2rem 1.5rem; } nav { display: none; } }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    border-left: 3px solid var(--amber);
+    background: var(--amber-dim);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--amber);
+    margin: 1rem 0;
+    line-height: 1.6;
+  }
+  .highlight-box.blue { border-color: var(--blue); background: var(--blue-dim); color: var(--blue); }
+  .highlight-box.green { border-color: var(--green); background: var(--green-dim); color: var(--green-text); }
+  .highlight-box.red { border-color: var(--red); background: var(--red-dim); color: var(--red); }
+
+  /* HERO */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .hero-icon {
+    font-size: 40px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .hero h1 span { color: var(--green-text); }
+  .hero p { font-size: 14px; color: var(--text2); line-height: 1.6; max-width: 500px; }
+  .hero-meta { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .hero-meta span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    background: var(--surface2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+<!-- SIDEBAR NAV -->
+<nav>
+  <div class="logo">
+    <h1>MongoDB Notes</h1>
+    <p>// interview prep 2026</p>
+  </div>
+  <div class="nav-group">Foundations</div>
+  <ul>
+    <li><a href="#intro"><span class="dot"></span>Introduction</a></li>
+    <li><a href="#concepts"><span class="dot"></span>Core Concepts</a></li>
+    <li><a href="#vs-sql"><span class="dot"></span>MongoDB vs SQL</a></li>
+    <li><a href="#datatypes"><span class="dot"></span>Data Types</a></li>
+  </ul>
+  <div class="nav-group">CRUD & Queries</div>
+  <ul>
+    <li><a href="#crud"><span class="dot"></span>CRUD Operations</a></li>
+    <li><a href="#operators"><span class="dot"></span>Query Operators</a></li>
+    <li><a href="#projection"><span class="dot"></span>Projection & Sort</a></li>
+  </ul>
+  <div class="nav-group">Indexing</div>
+  <ul>
+    <li><a href="#indexing"><span class="dot"></span>Indexes & Types</a></li>
+    <li><a href="#explain"><span class="dot"></span>explain() & Performance</a></li>
+  </ul>
+  <div class="nav-group">Aggregation</div>
+  <ul>
+    <li><a href="#aggregation"><span class="dot"></span>Pipeline & Stages</a></li>
+    <li><a href="#agg-examples"><span class="dot"></span>Agg Examples</a></li>
+  </ul>
+  <div class="nav-group">Architecture</div>
+  <ul>
+    <li><a href="#replication"><span class="dot"></span>Replication</a></li>
+    <li><a href="#sharding"><span class="dot"></span>Sharding</a></li>
+    <li><a href="#transactions"><span class="dot"></span>Transactions</a></li>
+  </ul>
+  <div class="nav-group">Advanced</div>
+  <ul>
+    <li><a href="#schema"><span class="dot"></span>Schema Design</a></li>
+    <li><a href="#changestreams"><span class="dot"></span>Change Streams</a></li>
+    <li><a href="#vectorsearch"><span class="dot"></span>Vector Search</a></li>
+    <li><a href="#security"><span class="dot"></span>Security</a></li>
+    <li><a href="#hotqs"><span class="dot"></span>Hot Interview Qs</a></li>
+  </ul>
+  <div class="nav-group">Ecosystem</div>
+  <ul>
+    <li><a href="#advantages"><span class="dot"></span>Pros &amp; Cons</a></li>
+    <li><a href="#datamodels"><span class="dot"></span>Data Models</a></li>
+    <li><a href="#gridfs"><span class="dot"></span>GridFS</a></li>
+    <li><a href="#compass"><span class="dot"></span>MongoDB Compass</a></li>
+    <li><a href="#backup"><span class="dot"></span>Backup &amp; Restore</a></li>
+    <li><a href="#mongoose"><span class="dot"></span>Mongoose (ODM)</a></li>
+    <li><a href="#nosql-alts"><span class="dot"></span>NoSQL Alternatives</a></li>
+    <li><a href="#utility-fns"><span class="dot"></span>Utility Functions</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-icon">🍃</div>
+    <div>
+      <h1>MongoDB <span>Complete Notes</span></h1>
+      <p>Everything you need to ace MongoDB interviews — from fundamentals to advanced architecture, aggregation, indexing, and 2026 hot topics like Vector Search and Change Streams.</p>
+      <div class="hero-meta">
+        <span>v7.x</span>
+        <span>All levels</span>
+        <span>Updated 2026</span>
+        <span>Interview-focused</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 1. INTRODUCTION -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="intro">
+    <div class="section-tag tag-green">01 — Introduction</div>
+    <h2>What is MongoDB?</h2>
+    <p class="section-intro">The foundational "what and why" — always asked as an opener.</p>
+
+    <div class="card">
+      <div class="card-title">Definition <span class="badge badge-g">must know</span></div>
+      <ul class="notes">
+        <li>MongoDB is an open-source, document-oriented <strong>NoSQL database</strong> that stores data in flexible, JSON-like documents</li>
+        <li>Developed in 2007 by 10gen Inc (now MongoDB Inc); written in C++</li>
+        <li>Uses <strong>BSON</strong> (Binary JSON) as its native storage format — supports richer types than JSON (Date, ObjectId, Binary, etc.)</li>
+        <li>Schema-less by default — documents in the same collection can have different fields</li>
+        <li>Designed for scalability, high availability, and fast development cycles</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">When to use MongoDB? <span class="badge badge-a">interview favourite</span></div>
+      <ul class="notes">
+        <li>Applications with <strong>rapidly changing</strong> or unpredictable data structures</li>
+        <li>High-volume data storage where horizontal scaling is needed</li>
+        <li>Content management, catalogs, user profiles, event logging, IoT data</li>
+        <li>Real-time analytics, mobile apps, and applications requiring frequent iteration</li>
+        <li>When data is naturally hierarchical or document-shaped (e.g. orders with line items)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Key advantages</div>
+      <ul class="notes">
+        <li><strong>Flexible schema</strong> — no migrations needed for most changes</li>
+        <li><strong>Horizontal scaling</strong> via sharding across commodity servers</li>
+        <li><strong>Rich query language</strong> — filters, projections, sorts, aggregations</li>
+        <li><strong>High availability</strong> via automatic replica sets with failover</li>
+        <li><strong>Native JSON storage</strong> — natural fit with modern JavaScript/REST apps</li>
+        <li><strong>Atlas</strong> — fully managed cloud offering with search, vector search, charts</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 2. CORE CONCEPTS -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="concepts">
+    <div class="section-tag tag-green">02 — Core Concepts</div>
+    <h2>Terminology</h2>
+    <p class="section-intro">Understand the MongoDB hierarchy: Database → Collection → Document → Field.</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr><th>MongoDB</th><th>SQL Equivalent</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Database</td><td>Database / Schema</td><td>Container for collections</td></tr>
+        <tr><td>Collection</td><td>Table</td><td>Group of documents (no fixed schema)</td></tr>
+        <tr><td>Document</td><td>Row / Record</td><td>A single JSON/BSON object</td></tr>
+        <tr><td>Field</td><td>Column</td><td>A key-value pair inside a document</td></tr>
+        <tr><td>_id</td><td>Primary Key</td><td>Auto-generated unique ObjectId per document</td></tr>
+        <tr><td>Index</td><td>Index</td><td>Data structure for fast lookups</td></tr>
+        <tr><td>Aggregation Pipeline</td><td>GROUP BY / JOIN</td><td>Multi-stage data transformation</td></tr>
+        <tr><td>Replica Set</td><td>Cluster / Replication</td><td>Group of nodes with same data</td></tr>
+        <tr><td>Shard</td><td>Partition / Horizontal split</td><td>Subset of data in a sharded cluster</td></tr>
+      </tbody>
+    </table>
+
+    <h3>ObjectId</h3>
+    <div class="card">
+      <ul class="notes">
+        <li>12-byte unique identifier generated automatically for <code>_id</code></li>
+        <li>Structure: <strong>4 bytes</strong> timestamp + <strong>5 bytes</strong> random value + <strong>3 bytes</strong> incrementing counter</li>
+        <li>Can extract creation time: <code>ObjectId("...").getTimestamp()</code></li>
+        <li>Globally unique across distributed systems without coordination</li>
+      </ul>
+    </div>
+
+    <h3>BSON vs JSON</h3>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">JSON</div>
+        <ul class="notes">
+          <li>Text-based, human-readable</li>
+          <li>Limited types: string, number, boolean, null, array, object</li>
+          <li>No Date, Binary, or ObjectId types natively</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">BSON <span class="badge badge-g">MongoDB uses this</span></div>
+        <ul class="notes">
+          <li>Binary-encoded, more efficient</li>
+          <li>Extra types: Date, ObjectId, Binary, Decimal128, Int32/Int64</li>
+          <li>Supports traversal without full parsing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 3. MONGODB vs SQL -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="vs-sql">
+    <div class="section-tag tag-amber">03 — Comparison</div>
+    <h2>MongoDB vs RDBMS</h2>
+    <p class="section-intro">One of the most common interview openers — know this cold.</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr><th>Feature</th><th>MongoDB (NoSQL)</th><th>RDBMS (MySQL/PostgreSQL)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Schema</td><td>Flexible, dynamic</td><td>Fixed, rigid</td></tr>
+        <tr><td>Data Model</td><td>Document (JSON/BSON)</td><td>Tables with rows &amp; columns</td></tr>
+        <tr><td>Relationships</td><td>Embedding or $lookup</td><td>JOINs with foreign keys</td></tr>
+        <tr><td>Scaling</td><td>Horizontal (sharding)</td><td>Vertical (bigger hardware)</td></tr>
+        <tr><td>Transactions</td><td>Multi-doc since v4.0</td><td>Full ACID since inception</td></tr>
+        <tr><td>Query Language</td><td>MQL (MongoDB Query Language)</td><td>SQL</td></tr>
+        <tr><td>Foreign Keys</td><td>Not supported natively</td><td>Supported with constraints</td></tr>
+        <tr><td>Best For</td><td>Unstructured, evolving data</td><td>Structured, relational data</td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box">⚠ MongoDB does NOT support foreign key constraints. Referential integrity must be maintained at the application level.</div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 4. DATA TYPES -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="datatypes">
+    <div class="section-tag tag-green">04 — Data Types</div>
+    <h2>BSON Data Types</h2>
+    <p class="section-intro">Know the key BSON types — they come up in schema design questions.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Primitive types</div>
+        <ul class="notes">
+          <li><strong>String</strong> — UTF-8 encoded text</li>
+          <li><strong>Integer</strong> — Int32 or Int64</li>
+          <li><strong>Double</strong> — 64-bit float</li>
+          <li><strong>Decimal128</strong> — high precision decimal (finance use)</li>
+          <li><strong>Boolean</strong> — true / false</li>
+          <li><strong>Null</strong> — null value</li>
+          <li><strong>Date</strong> — milliseconds since Unix epoch</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Complex types</div>
+        <ul class="notes">
+          <li><strong>ObjectId</strong> — 12-byte unique identifier</li>
+          <li><strong>Array</strong> — ordered list of values</li>
+          <li><strong>Embedded document</strong> — nested document as a field value</li>
+          <li><strong>Binary data</strong> — arbitrary binary (files, images)</li>
+          <li><strong>Regular Expression</strong> — stored regex patterns</li>
+          <li><strong>Timestamp</strong> — internal replication use (not for app dates)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 5. CRUD -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="crud">
+    <div class="section-tag tag-green">05 — CRUD Operations</div>
+    <h2>Create · Read · Update · Delete</h2>
+    <p class="section-intro">Core operations — you will be asked to write these live.</p>
+
+    <h3>Insert (Create)</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript — insert</div>
+      <pre><span class="cmt">// Insert a single document</span>
+<span class="fn">db.users.insertOne</span>({
+  <span class="prop">name</span>: <span class="str">"Arjun"</span>,
+  <span class="prop">age</span>: <span class="num">28</span>,
+  <span class="prop">city</span>: <span class="str">"Chennai"</span>,
+  <span class="prop">createdAt</span>: <span class="kw">new</span> <span class="fn">Date</span>()
+})
+
+<span class="cmt">// Insert multiple documents</span>
+<span class="fn">db.users.insertMany</span>([
+  { <span class="prop">name</span>: <span class="str">"Priya"</span>, <span class="prop">age</span>: <span class="num">25</span> },
+  { <span class="prop">name</span>: <span class="str">"Ravi"</span>,  <span class="prop">age</span>: <span class="num">32</span> }
+])</pre>
+    </div>
+
+    <h3>Find (Read)</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript — find</div>
+      <pre><span class="cmt">// Find all documents</span>
+<span class="fn">db.users.find</span>()
+
+<span class="cmt">// Find with filter</span>
+<span class="fn">db.users.find</span>({ <span class="prop">city</span>: <span class="str">"Chennai"</span> })
+
+<span class="cmt">// Find one document</span>
+<span class="fn">db.users.findOne</span>({ <span class="prop">name</span>: <span class="str">"Arjun"</span> })
+
+<span class="cmt">// Find with projection (include name, exclude _id)</span>
+<span class="fn">db.users.find</span>({}, { <span class="prop">name</span>: <span class="num">1</span>, <span class="prop">_id</span>: <span class="num">0</span> })
+
+<span class="cmt">// Sort, limit, skip</span>
+<span class="fn">db.users.find</span>().sort({ <span class="prop">age</span>: -<span class="num">1</span> }).limit(<span class="num">10</span>).skip(<span class="num">20</span>)</pre>
+    </div>
+
+    <h3>Update</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript — update</div>
+      <pre><span class="cmt">// Update one document — $set modifies specific fields only</span>
+<span class="fn">db.users.updateOne</span>(
+  { <span class="prop">name</span>: <span class="str">"Arjun"</span> },
+  { <span class="op">$set</span>: { <span class="prop">age</span>: <span class="num">29</span> } }
+)
+
+<span class="cmt">// Update many documents</span>
+<span class="fn">db.users.updateMany</span>(
+  { <span class="prop">city</span>: <span class="str">"Chennai"</span> },
+  { <span class="op">$set</span>: { <span class="prop">active</span>: <span class="kw">true</span> } }
+)
+
+<span class="cmt">// Upsert — insert if not found</span>
+<span class="fn">db.users.updateOne</span>(
+  { <span class="prop">email</span>: <span class="str">"new@user.com"</span> },
+  { <span class="op">$set</span>: { <span class="prop">name</span>: <span class="str">"New User"</span> } },
+  { <span class="prop">upsert</span>: <span class="kw">true</span> }
+)
+
+<span class="cmt">// Other update operators</span>
+<span class="op">$inc</span>   <span class="cmt">// increment a number:   $inc: { score: 1 }</span>
+<span class="op">$push</span>  <span class="cmt">// add to array:         $push: { tags: "new" }</span>
+<span class="op">$pull</span>  <span class="cmt">// remove from array:    $pull: { tags: "old" }</span>
+<span class="op">$unset</span> <span class="cmt">// remove a field:       $unset: { tempField: "" }</span>
+<span class="op">$rename</span><span class="cmt">// rename a field:       $rename: { old: "new" }</span></pre>
+    </div>
+
+    <h3>Delete</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript — delete</div>
+      <pre><span class="cmt">// Delete one document</span>
+<span class="fn">db.users.deleteOne</span>({ <span class="prop">name</span>: <span class="str">"Arjun"</span> })
+
+<span class="cmt">// Delete many documents</span>
+<span class="fn">db.users.deleteMany</span>({ <span class="prop">active</span>: <span class="kw">false</span> })
+
+<span class="cmt">// Drop entire collection</span>
+<span class="fn">db.users.drop</span>()
+
+<span class="cmt">// Drop entire database</span>
+<span class="fn">db.dropDatabase</span>()</pre>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 6. QUERY OPERATORS -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="operators">
+    <div class="section-tag tag-green">06 — Query Operators</div>
+    <h2>Query Operators</h2>
+    <p class="section-intro">Know all operator categories — often tested with "how would you query X?"</p>
+
+    <h3>Comparison operators</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript</div>
+      <pre><span class="op">$eq</span>   <span class="cmt">→ equal:           { age: { $eq: 25 } }  or  { age: 25 }</span>
+<span class="op">$ne</span>   <span class="cmt">→ not equal:       { age: { $ne: 25 } }</span>
+<span class="op">$gt</span>   <span class="cmt">→ greater than:    { age: { $gt: 18 } }</span>
+<span class="op">$gte</span>  <span class="cmt">→ greater or eq:   { age: { $gte: 18 } }</span>
+<span class="op">$lt</span>   <span class="cmt">→ less than:       { age: { $lt: 60 } }</span>
+<span class="op">$lte</span>  <span class="cmt">→ less or eq:      { age: { $lte: 60 } }</span>
+<span class="op">$in</span>   <span class="cmt">→ in array:        { city: { $in: ["Chennai","Mumbai"] } }</span>
+<span class="op">$nin</span>  <span class="cmt">→ not in array:    { city: { $nin: ["Delhi"] } }</span></pre>
+    </div>
+
+    <h3>Logical operators</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript</div>
+      <pre><span class="cmt">// $and — implicit (comma-separated) or explicit</span>
+<span class="fn">db.users.find</span>({ <span class="prop">age</span>: { <span class="op">$gt</span>: <span class="num">18</span> }, <span class="prop">city</span>: <span class="str">"Chennai"</span> }) <span class="cmt">// implicit $and</span>
+<span class="fn">db.users.find</span>({ <span class="op">$and</span>: [{ <span class="prop">age</span>: { <span class="op">$gt</span>: <span class="num">18</span> } }, { <span class="prop">city</span>: <span class="str">"Chennai"</span> }] })
+
+<span class="cmt">// $or</span>
+<span class="fn">db.users.find</span>({ <span class="op">$or</span>: [{ <span class="prop">age</span>: { <span class="op">$lt</span>: <span class="num">18</span> } }, { <span class="prop">city</span>: <span class="str">"Chennai"</span> }] })
+
+<span class="cmt">// $not</span>
+<span class="fn">db.users.find</span>({ <span class="prop">age</span>: { <span class="op">$not</span>: { <span class="op">$gt</span>: <span class="num">25</span> } } })
+
+<span class="cmt">// $nor — neither condition true</span>
+<span class="fn">db.users.find</span>({ <span class="op">$nor</span>: [{ <span class="prop">city</span>: <span class="str">"Delhi"</span> }, { <span class="prop">active</span>: <span class="kw">false</span> }] })</pre>
+    </div>
+
+    <h3>Element &amp; evaluation operators</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript</div>
+      <pre><span class="op">$exists</span>  <span class="cmt">→ field presence:  { phone: { $exists: true } }</span>
+<span class="op">$type</span>    <span class="cmt">→ BSON type:        { age: { $type: "int" } }</span>
+<span class="op">$regex</span>   <span class="cmt">→ pattern match:   { name: { $regex: /^Ar/i } }</span>
+<span class="op">$expr</span>    <span class="cmt">→ aggregation expr: { $expr: { $gt: ["$spent","$budget"] } }</span>
+<span class="op">$size</span>    <span class="cmt">→ array length:    { tags: { $size: 3 } }</span>
+<span class="op">$elemMatch</span><span class="cmt">→ array elem match:{ scores: { $elemMatch: { $gt: 80 } } }</span></pre>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 7. PROJECTION & SORT -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="projection">
+    <div class="section-tag tag-green">07 — Projection &amp; Sort</div>
+    <h2>Projection, Sort &amp; Pagination</h2>
+    <p class="section-intro">Control what gets returned and in what order.</p>
+
+    <div class="code-wrap">
+      <div class="code-label">javascript</div>
+      <pre><span class="cmt">// Projection: 1 = include, 0 = exclude (can't mix except for _id)</span>
+<span class="fn">db.users.find</span>({}, { <span class="prop">name</span>: <span class="num">1</span>, <span class="prop">email</span>: <span class="num">1</span>, <span class="prop">_id</span>: <span class="num">0</span> })
+
+<span class="cmt">// Sorting: 1 = ascending, -1 = descending</span>
+<span class="fn">db.users.find</span>().sort({ <span class="prop">age</span>: -<span class="num">1</span>, <span class="prop">name</span>: <span class="num">1</span> })
+
+<span class="cmt">// Pagination — AVOID large skip() values (slow on big collections)</span>
+<span class="fn">db.users.find</span>().sort({ <span class="prop">_id</span>: <span class="num">1</span> }).skip(<span class="num">20</span>).limit(<span class="num">10</span>)
+
+<span class="cmt">// Range-based pagination (preferred for large datasets)</span>
+<span class="fn">db.users.find</span>({ <span class="prop">_id</span>: { <span class="op">$gt</span>: lastSeenId } }).limit(<span class="num">10</span>)</pre>
+    </div>
+
+    <div class="highlight-box">⚠ Using <code>skip()</code> with large offsets is slow — MongoDB scans all skipped documents. For deep pagination, use range-based queries with <code>_id</code> or a timestamp field.</div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 8. INDEXING -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="indexing">
+    <div class="section-tag tag-blue">08 — Indexing</div>
+    <h2>Indexes</h2>
+    <p class="section-intro">Indexing is the #1 performance topic in MongoDB interviews. Know all types and the ESR rule.</p>
+
+    <div class="highlight-box blue">💡 Without an index, MongoDB does a <strong>COLLSCAN</strong> (full collection scan). With an index, it does an <strong>IXSCAN</strong> — orders of magnitude faster on large collections.</div>
+
+    <h3>Index types</h3>
+
+    <div class="card">
+      <div class="card-title">Single field index</div>
+      <ul class="notes">
+        <li>Index on one field — most common type</li>
+        <li><code>db.users.createIndex({ email: 1 })</code> — 1 = ascending, -1 = descending</li>
+        <li>Can add <code>{ unique: true }</code> to enforce uniqueness</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Compound index <span class="badge badge-a">frequently asked</span></div>
+      <ul class="notes">
+        <li>Index on multiple fields: <code>db.orders.createIndex({ userId: 1, createdAt: -1 })</code></li>
+        <li>Order of fields matters — must match query pattern</li>
+        <li>Supports queries on the <strong>prefix</strong> of the index (e.g. query on <code>userId</code> alone still uses the index)</li>
+        <li><strong>ESR Rule</strong> — optimal field order: <strong>E</strong>quality → <strong>S</strong>ort → <strong>R</strong>ange</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Multikey index</div>
+      <ul class="notes">
+        <li>Automatically created when you index an array field</li>
+        <li>Creates one index entry per array element</li>
+        <li>Cannot create a compound multikey index if both fields are arrays</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Text index</div>
+      <ul class="notes">
+        <li>For full-text search: <code>db.articles.createIndex({ content: "text" })</code></li>
+        <li>Only one text index per collection</li>
+        <li>Use <code>{ $text: { $search: "mongodb indexing" } }</code> to query</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Sparse &amp; partial indexes</div>
+      <ul class="notes">
+        <li><strong>Sparse</strong>: only indexes documents that have the indexed field — <code>{ sparse: true }</code></li>
+        <li><strong>Partial</strong>: only indexes documents matching a filter expression — more flexible than sparse</li>
+        <li>Example: <code>db.users.createIndex({ email: 1 }, { partialFilterExpression: { active: true } })</code></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">TTL index <span class="badge badge-b">useful to know</span></div>
+      <ul class="notes">
+        <li>Automatically deletes documents after a time period</li>
+        <li><code>db.sessions.createIndex({ createdAt: 1 }, { expireAfterSeconds: 3600 })</code></li>
+        <li>Field must be a Date type; MongoDB background job checks every 60 seconds</li>
+        <li>Great for session tokens, cache data, expiring logs</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Covered query <span class="badge badge-a">frequently asked</span></div>
+      <ul class="notes">
+        <li>A query is "covered" when all queried fields <strong>and</strong> all returned fields are in the index</li>
+        <li>MongoDB returns results directly from the index — no document fetch needed</li>
+        <li>Extremely fast — verify with <code>explain()</code>: look for <code>"totalDocsExamined": 0</code></li>
+      </ul>
+    </div>
+
+    <h3>ESR Rule (compound index design)</h3>
+    <div class="code-wrap">
+      <div class="code-label">concept</div>
+      <pre><span class="cmt">// Query: find active users in Chennai, sorted by name</span>
+<span class="fn">db.users.find</span>({ <span class="prop">active</span>: <span class="kw">true</span>, <span class="prop">city</span>: <span class="str">"Chennai"</span> }).sort({ <span class="prop">name</span>: <span class="num">1</span> })
+
+<span class="cmt">// ESR optimal index: Equality fields first, then Sort, then Range</span>
+<span class="fn">db.users.createIndex</span>({ <span class="prop">active</span>: <span class="num">1</span>, <span class="prop">city</span>: <span class="num">1</span>, <span class="prop">name</span>: <span class="num">1</span> })
+<span class="cmt">//                       ^ Equality      ^ Equality  ^ Sort</span></pre>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 9. EXPLAIN -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="explain">
+    <div class="section-tag tag-blue">09 — Performance</div>
+    <h2>explain() &amp; Query Analysis</h2>
+    <p class="section-intro">Always use <code>explain()</code> to verify query plans — interviewers love this.</p>
+
+    <div class="code-wrap">
+      <div class="code-label">javascript</div>
+      <pre><span class="cmt">// Basic query plan</span>
+<span class="fn">db.users.find</span>({ <span class="prop">city</span>: <span class="str">"Chennai"</span> }).<span class="fn">explain</span>()
+
+<span class="cmt">// Execution stats — actual row counts, index usage</span>
+<span class="fn">db.users.find</span>({ <span class="prop">city</span>: <span class="str">"Chennai"</span> }).<span class="fn">explain</span>(<span class="str">"executionStats"</span>)
+
+<span class="cmt">// What to look for in output:</span>
+<span class="prop">winningPlan.stage</span>: <span class="str">"IXSCAN"</span>      <span class="cmt">← good (uses index)</span>
+<span class="prop">winningPlan.stage</span>: <span class="str">"COLLSCAN"</span>    <span class="cmt">← bad (full scan)</span>
+<span class="prop">totalDocsExamined</span>: <span class="num">0</span>             <span class="cmt">← perfect (covered query)</span>
+<span class="prop">executionTimeMillis</span>               <span class="cmt">← actual query time</span></pre>
+    </div>
+
+    <h3>Performance tips</h3>
+    <div class="card">
+      <ul class="notes">
+        <li>Place <code>$match</code> as early as possible in aggregation pipelines to use indexes</li>
+        <li>Use <code>$project</code> to reduce document size in pipelines</li>
+        <li>Avoid <code>$where</code> — executes JavaScript, cannot use indexes, very slow</li>
+        <li>Avoid negation operators (<code>$ne</code>, <code>$nin</code>, <code>$not</code>) — they often cause full scans</li>
+        <li>Use <code>limit()</code> wherever possible to reduce result set</li>
+        <li>Keep documents small — the 16MB BSON document limit is a hard stop</li>
+        <li>Use range-based pagination over <code>skip()</code> for large collections</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 10. AGGREGATION -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="aggregation">
+    <div class="section-tag tag-purple">10 — Aggregation</div>
+    <h2>Aggregation Pipeline</h2>
+    <p class="section-intro">The most powerful MongoDB feature — and the most tested in interviews.</p>
+
+    <div class="highlight-box blue">💡 The aggregation pipeline processes documents through a sequence of stages. Each stage transforms the documents and passes them to the next stage.</div>
+
+    <div class="pipeline">
+      <div class="pipe-stage">$match</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-stage">$group</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-stage">$project</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-stage">$sort</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-stage">$limit</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-stage">output</div>
+    </div>
+
+    <h3>Core pipeline stages</h3>
+
+    <table class="compare-table">
+      <thead><tr><th>Stage</th><th>Purpose</th><th>SQL Equivalent</th></tr></thead>
+      <tbody>
+        <tr><td>$match</td><td>Filter documents</td><td>WHERE</td></tr>
+        <tr><td>$group</td><td>Group &amp; aggregate</td><td>GROUP BY</td></tr>
+        <tr><td>$project</td><td>Reshape / select fields</td><td>SELECT columns</td></tr>
+        <tr><td>$sort</td><td>Order documents</td><td>ORDER BY</td></tr>
+        <tr><td>$limit</td><td>Limit result count</td><td>LIMIT</td></tr>
+        <tr><td>$skip</td><td>Skip documents</td><td>OFFSET</td></tr>
+        <tr><td>$lookup</td><td>Join another collection</td><td>LEFT JOIN</td></tr>
+        <tr><td>$unwind</td><td>Flatten array field to separate docs</td><td>LATERAL JOIN / UNNEST</td></tr>
+        <tr><td>$addFields</td><td>Add computed fields</td><td>SELECT col AS alias</td></tr>
+        <tr><td>$count</td><td>Count documents</td><td>COUNT(*)</td></tr>
+        <tr><td>$facet</td><td>Multiple pipelines in one stage</td><td>—</td></tr>
+        <tr><td>$bucket</td><td>Group into ranges</td><td>CASE WHEN</td></tr>
+      </tbody>
+    </table>
+
+    <h3>$group accumulator operators</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript</div>
+      <pre><span class="op">$sum</span>    <span class="cmt">→ sum values:      { total: { $sum: "$amount" } }</span>
+<span class="op">$avg</span>    <span class="cmt">→ average:         { avgAge: { $avg: "$age" } }</span>
+<span class="op">$min</span>    <span class="cmt">→ minimum:         { min: { $min: "$price" } }</span>
+<span class="op">$max</span>    <span class="cmt">→ maximum:         { max: { $max: "$price" } }</span>
+<span class="op">$count</span>  <span class="cmt">→ count:           { count: { $sum: 1 } }</span>
+<span class="op">$push</span>   <span class="cmt">→ collect to array: { items: { $push: "$name" } }</span>
+<span class="op">$addToSet</span><span class="cmt">→ unique array:   { tags: { $addToSet: "$tag" } }</span>
+<span class="op">$first</span>  <span class="cmt">→ first value:     { first: { $first: "$name" } }</span>
+<span class="op">$last</span>   <span class="cmt">→ last value:      { last: { $last: "$name" } }</span></pre>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 11. AGGREGATION EXAMPLES -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="agg-examples">
+    <div class="section-tag tag-purple">11 — Agg Examples</div>
+    <h2>Aggregation Examples</h2>
+    <p class="section-intro">Practice writing these — most interviews include at least one aggregation task.</p>
+
+    <h3>Example 1: Sales by category</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript</div>
+      <pre><span class="fn">db.orders.aggregate</span>([
+  { <span class="op">$match</span>: { <span class="prop">status</span>: <span class="str">"completed"</span> } },         <span class="cmt">// filter first (use index)</span>
+  { <span class="op">$group</span>: {
+      <span class="prop">_id</span>: <span class="str">"$category"</span>,
+      <span class="prop">totalRevenue</span>: { <span class="op">$sum</span>: <span class="str">"$amount"</span> },
+      <span class="prop">orderCount</span>:   { <span class="op">$sum</span>: <span class="num">1</span> },
+      <span class="prop">avgOrder</span>:     { <span class="op">$avg</span>: <span class="str">"$amount"</span> }
+  }},
+  { <span class="op">$sort</span>:  { <span class="prop">totalRevenue</span>: -<span class="num">1</span> } },
+  { <span class="op">$limit</span>: <span class="num">5</span> }
+])</pre>
+    </div>
+
+    <h3>Example 2: $lookup (join users ↔ orders)</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript</div>
+      <pre><span class="fn">db.orders.aggregate</span>([
+  { <span class="op">$lookup</span>: {
+      <span class="prop">from</span>:         <span class="str">"users"</span>,
+      <span class="prop">localField</span>:   <span class="str">"userId"</span>,
+      <span class="prop">foreignField</span>: <span class="str">"_id"</span>,
+      <span class="prop">as</span>:           <span class="str">"userDetails"</span>
+  }},
+  { <span class="op">$unwind</span>: <span class="str">"$userDetails"</span> },  <span class="cmt">// flatten the array to a single object</span>
+  { <span class="op">$project</span>: {
+      <span class="prop">orderId</span>:   <span class="num">1</span>,
+      <span class="prop">amount</span>:    <span class="num">1</span>,
+      <span class="prop">userName</span>:  <span class="str">"$userDetails.name"</span>,
+      <span class="prop">userEmail</span>: <span class="str">"$userDetails.email"</span>
+  }}
+])</pre>
+    </div>
+
+    <h3>Example 3: Users active in last 30 days</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript</div>
+      <pre><span class="kw">const</span> thirtyDaysAgo = <span class="kw">new</span> <span class="fn">Date</span>(<span class="fn">Date.now</span>() - <span class="num">30</span> * <span class="num">24</span> * <span class="num">60</span> * <span class="num">60</span> * <span class="num">1000</span>)
+
+<span class="fn">db.users.find</span>({
+  <span class="prop">lastLogin</span>: { <span class="op">$gte</span>: thirtyDaysAgo }
+})</pre>
+    </div>
+
+    <h3>Example 4: $bucket (age groups)</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript</div>
+      <pre><span class="fn">db.users.aggregate</span>([
+  { <span class="op">$bucket</span>: {
+      <span class="prop">groupBy</span>:    <span class="str">"$age"</span>,
+      <span class="prop">boundaries</span>: [<span class="num">0</span>, <span class="num">18</span>, <span class="num">30</span>, <span class="num">45</span>, <span class="num">60</span>, <span class="num">100</span>],
+      <span class="prop">default</span>:    <span class="str">"Other"</span>,
+      <span class="prop">output</span>:     { <span class="prop">count</span>: { <span class="op">$sum</span>: <span class="num">1</span> } }
+  }}
+])</pre>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 12. REPLICATION -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="replication">
+    <div class="section-tag tag-amber">12 — Architecture</div>
+    <h2>Replication (Replica Sets)</h2>
+    <p class="section-intro">High availability mechanism — know the architecture and failover process.</p>
+
+    <div class="card">
+      <div class="card-title">Replica set architecture <span class="badge badge-a">frequently asked</span></div>
+      <ul class="notes">
+        <li>A replica set is a group of MongoDB instances (nodes) that maintain the same dataset</li>
+        <li><strong>Primary node</strong>: only node that accepts write operations; logs all changes to the oplog</li>
+        <li><strong>Secondary nodes</strong>: asynchronously replicate from primary's oplog; can optionally serve reads</li>
+        <li><strong>Arbiter</strong>: participates in elections to break ties — holds no data, cannot become primary</li>
+        <li>Minimum recommended: 3 nodes (1 primary + 2 secondaries) for fault tolerance</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Automatic failover</div>
+      <ul class="notes">
+        <li>If primary becomes unavailable, secondaries hold an election (Raft-like consensus)</li>
+        <li>Requires majority of nodes (quorum) to elect a new primary</li>
+        <li>Election typically completes in under 12 seconds (configurable heartbeat intervals)</li>
+        <li>Clients automatically reconnect to the new primary via the driver</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Read preference options</div>
+      <ul class="notes">
+        <li><code>primary</code> (default) — always read from primary; strongly consistent</li>
+        <li><code>primaryPreferred</code> — read from primary if available, else secondary</li>
+        <li><code>secondary</code> — always read from a secondary; potentially stale data</li>
+        <li><code>nearest</code> — read from node with lowest network latency</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Write concern &amp; Read concern</div>
+      <ul class="notes">
+        <li><strong>Write concern</strong>: controls acknowledgment level — <code>w: 1</code> (primary ack), <code>w: "majority"</code> (majority ack)</li>
+        <li><strong>Read concern</strong>: controls consistency of reads — <code>local</code>, <code>majority</code>, <code>linearizable</code></li>
+        <li>Use <code>w: "majority"</code> + <code>readConcern: "majority"</code> for strong consistency guarantees</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 13. SHARDING -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="sharding">
+    <div class="section-tag tag-amber">13 — Architecture</div>
+    <h2>Sharding</h2>
+    <p class="section-intro">Horizontal scaling — know the difference from replication and the components.</p>
+
+    <div class="card">
+      <div class="card-title">What is sharding? <span class="badge badge-a">frequently asked</span></div>
+      <ul class="notes">
+        <li>Method for distributing data across multiple servers (shards) to handle large datasets</li>
+        <li>Each shard holds a subset of the data; together they hold the full dataset</li>
+        <li>Use when a single replica set can no longer meet storage capacity or throughput demands</li>
+        <li><strong>Replication</strong> = redundancy/availability; <strong>Sharding</strong> = scalability — they are orthogonal</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Components</div>
+      <ul class="notes">
+        <li><strong>Shard</strong>: a replica set that holds a subset of data</li>
+        <li><strong>mongos</strong>: query router — receives client requests, routes them to correct shards</li>
+        <li><strong>Config servers</strong>: replica set storing cluster metadata (chunk ranges, shard locations)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Shard key selection <span class="badge badge-r">critical — interview favourite</span></div>
+      <ul class="notes">
+        <li>The shard key determines how documents are distributed across shards</li>
+        <li>A good shard key has <strong>high cardinality</strong> (many unique values), even distribution, and is frequently used in queries</li>
+        <li><strong>Avoid monotonically increasing keys</strong> (e.g. timestamps, auto-increment) — causes "hot shard" problem where all writes go to one shard</li>
+        <li>Cannot change the shard key after sharding — choose carefully</li>
+        <li>Hashed shard key: uniform distribution, but range queries hit all shards</li>
+        <li>Ranged shard key: efficient range queries, but risk of hot spots</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 14. TRANSACTIONS -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="transactions">
+    <div class="section-tag tag-amber">14 — Transactions</div>
+    <h2>Transactions &amp; ACID</h2>
+    <p class="section-intro">Multi-document ACID transactions — important for senior-level interviews.</p>
+
+    <div class="card">
+      <div class="card-title">ACID in MongoDB <span class="badge badge-a">senior level</span></div>
+      <ul class="notes">
+        <li><strong>Atomicity</strong>: single-document operations are always atomic; multi-doc needs explicit transactions</li>
+        <li><strong>Consistency</strong>: guaranteed within a single document always; cross-document requires transactions</li>
+        <li><strong>Isolation</strong>: snapshot isolation during a transaction</li>
+        <li><strong>Durability</strong>: write-ahead logging (journal) ensures durability</li>
+        <li>Multi-document transactions added in <strong>v4.0</strong> (replica sets); cross-shard in <strong>v4.2</strong></li>
+      </ul>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-label">javascript — multi-document transaction</div>
+      <pre><span class="kw">const</span> session = client.<span class="fn">startSession</span>()
+
+<span class="kw">try</span> {
+  session.<span class="fn">startTransaction</span>({
+    <span class="prop">readConcern</span>:  { <span class="prop">level</span>: <span class="str">"snapshot"</span> },
+    <span class="prop">writeConcern</span>: { <span class="prop">w</span>: <span class="str">"majority"</span> }
+  })
+
+  <span class="cmt">// Both operations must succeed or both rollback</span>
+  <span class="kw">await</span> <span class="fn">db.accounts.updateOne</span>(
+    { <span class="prop">_id</span>: fromId },
+    { <span class="op">$inc</span>: { <span class="prop">balance</span>: -<span class="num">100</span> } },
+    { session }
+  )
+  <span class="kw">await</span> <span class="fn">db.accounts.updateOne</span>(
+    { <span class="prop">_id</span>: toId },
+    { <span class="op">$inc</span>: { <span class="prop">balance</span>: <span class="num">100</span> } },
+    { session }
+  )
+
+  <span class="kw">await</span> session.<span class="fn">commitTransaction</span>()
+} <span class="kw">catch</span> (err) {
+  <span class="kw">await</span> session.<span class="fn">abortTransaction</span>()
+  <span class="kw">throw</span> err
+} <span class="kw">finally</span> {
+  session.<span class="fn">endSession</span>()
+}</pre>
+    </div>
+
+    <div class="highlight-box">⚠ Transactions have performance overhead. Prefer single-document atomicity where possible. Use transactions only when multi-document atomicity is truly required.</div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 15. SCHEMA DESIGN -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="schema">
+    <div class="section-tag tag-purple">15 — Schema Design</div>
+    <h2>Schema Design Patterns</h2>
+    <p class="section-intro">Schema design questions separate mid from senior candidates.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Embedding (denormalized) <span class="badge badge-g">prefer when…</span></div>
+        <ul class="notes">
+          <li>Data is always accessed together</li>
+          <li>Child data is owned by parent (not shared)</li>
+          <li>One-to-few relationships (e.g. user → addresses)</li>
+          <li>Faster reads — single document fetch</li>
+          <li>Risk: document bloat, duplication</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Referencing (normalized) <span class="badge badge-a">prefer when…</span></div>
+        <ul class="notes">
+          <li>Data is shared across many documents</li>
+          <li>One-to-many or many-to-many relationships</li>
+          <li>Child data changes frequently (avoid update anomalies)</li>
+          <li>Keeps document size small</li>
+          <li>Risk: multiple queries (N+1 problem)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Common schema patterns</h3>
+    <div class="card">
+      <div class="card-title">Bucket pattern</div>
+      <ul class="notes">
+        <li>Groups related data (e.g. IoT readings) into time-based buckets</li>
+        <li>Reduces number of documents; improves aggregation performance</li>
+        <li>Example: one document per device per hour containing an array of sensor readings</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Outlier pattern</div>
+      <ul class="notes">
+        <li>Handles documents that exceed normal array size limits</li>
+        <li>Add an <code>hasOverflow: true</code> flag and store excess in linked documents</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Extended reference pattern</div>
+      <ul class="notes">
+        <li>When referencing, embed a small subset of frequently-needed fields from the referenced doc</li>
+        <li>Reduces $lookup calls; accepts slight denormalization for read performance</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 16. CHANGE STREAMS -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="changestreams">
+    <div class="section-tag tag-blue">16 — Advanced</div>
+    <h2>Change Streams</h2>
+    <p class="section-intro">Real-time event streams — a hot topic in 2026 for event-driven and AI applications.</p>
+
+    <div class="card">
+      <div class="card-title">What are change streams? <span class="badge badge-b">2026 hot topic</span></div>
+      <ul class="notes">
+        <li>Allow applications to subscribe to real-time data changes in a collection, database, or cluster</li>
+        <li>Built on MongoDB's internal replication oplog</li>
+        <li>Requires a <strong>replica set</strong> or sharded cluster (not standalone)</li>
+        <li>Produces an event document for every insert, update, delete, and replace</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Use cases</div>
+      <ul class="notes">
+        <li>Live dashboards and real-time notifications</li>
+        <li>Synchronizing MongoDB with Elasticsearch, Redis, or Kafka</li>
+        <li>Audit logging and compliance</li>
+        <li>Triggering serverless functions or microservices on data changes</li>
+        <li>Cache invalidation</li>
+      </ul>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-label">javascript — change stream example</div>
+      <pre><span class="kw">const</span> changeStream = <span class="fn">db.collection</span>(<span class="str">"orders"</span>).<span class="fn">watch</span>(
+  [{ <span class="op">$match</span>: { <span class="prop">operationType</span>: { <span class="op">$in</span>: [<span class="str">"insert"</span>, <span class="str">"update"</span>] } } }]
+)
+
+<span class="kw">for await</span> (<span class="kw">const</span> change <span class="kw">of</span> changeStream) {
+  console.<span class="fn">log</span>(change.<span class="prop">operationType</span>)  <span class="cmt">// "insert" | "update" | "delete"</span>
+  console.<span class="fn">log</span>(change.<span class="prop">fullDocument</span>)   <span class="cmt">// the changed document</span>
+  console.<span class="fn">log</span>(change.<span class="prop">updateDescription</span>) <span class="cmt">// fields that changed</span>
+}</pre>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 17. VECTOR SEARCH -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="vectorsearch">
+    <div class="section-tag tag-blue">17 — Advanced</div>
+    <h2>Vector Search</h2>
+    <p class="section-intro">Critical for AI roles in 2026 — RAG, semantic search, embeddings.</p>
+
+    <div class="card">
+      <div class="card-title">What is vector search? <span class="badge badge-b">2026 hot topic</span></div>
+      <ul class="notes">
+        <li>Stores and searches <strong>vector embeddings</strong> — numerical representations of text, images, or data</li>
+        <li>Enables <strong>semantic search</strong>: results based on meaning, not exact keyword matching</li>
+        <li>Uses approximate nearest neighbour (ANN) algorithms (HNSW) under the hood</li>
+        <li>Available natively in MongoDB Atlas via Atlas Vector Search</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Use cases</div>
+      <ul class="notes">
+        <li><strong>RAG (Retrieval Augmented Generation)</strong>: retrieve relevant context chunks for LLMs</li>
+        <li>Semantic document search in knowledge bases</li>
+        <li>Product recommendation engines</li>
+        <li>Image similarity search</li>
+        <li>Chatbot memory and context retrieval</li>
+      </ul>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-label">javascript — vector search query</div>
+      <pre><span class="fn">db.documents.aggregate</span>([
+  {
+    <span class="op">$vectorSearch</span>: {
+      <span class="prop">index</span>:         <span class="str">"vector_index"</span>,
+      <span class="prop">path</span>:          <span class="str">"embedding"</span>,
+      <span class="prop">queryVector</span>:  [<span class="num">0.12</span>, <span class="num">0.45</span>, <span class="num">0.78</span>, ...],  <span class="cmt">// generated by an embedding model</span>
+      <span class="prop">numCandidates</span>: <span class="num">100</span>,
+      <span class="prop">limit</span>:         <span class="num">5</span>
+    }
+  },
+  { <span class="op">$project</span>: { <span class="prop">title</span>: <span class="num">1</span>, <span class="prop">score</span>: { <span class="op">$meta</span>: <span class="str">"vectorSearchScore"</span> } } }
+])</pre>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 18. SECURITY -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="security">
+    <div class="section-tag tag-red">18 — Security</div>
+    <h2>Security</h2>
+    <p class="section-intro">Often asked in DBA or backend senior interviews.</p>
+
+    <div class="card">
+      <div class="card-title">Authentication &amp; Authorization</div>
+      <ul class="notes">
+        <li><strong>Authentication</strong>: SCRAM-SHA-256 (default), x.509 certificates, LDAP, Kerberos</li>
+        <li><strong>Authorization</strong>: Role-Based Access Control (RBAC) — assign roles to users</li>
+        <li>Built-in roles: <code>read</code>, <code>readWrite</code>, <code>dbAdmin</code>, <code>clusterAdmin</code>, <code>root</code></li>
+        <li>Custom roles can combine fine-grained privileges</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Encryption</div>
+      <ul class="notes">
+        <li><strong>TLS/SSL</strong>: encrypt data in transit between client and server</li>
+        <li><strong>Encryption at rest</strong>: WiredTiger storage engine supports native encryption</li>
+        <li><strong>Client-side field level encryption (CSFLE)</strong>: encrypt specific fields before they leave the app — MongoDB server never sees plaintext</li>
+        <li>Available in MongoDB Atlas with automatic key management</li>
+      </ul>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-label">javascript — create a read-only user</div>
+      <pre><span class="fn">db.createUser</span>({
+  <span class="prop">user</span>: <span class="str">"reportingUser"</span>,
+  <span class="prop">pwd</span>:  <span class="str">"securePassword123"</span>,
+  <span class="prop">roles</span>: [{ <span class="prop">role</span>: <span class="str">"read"</span>, <span class="prop">db</span>: <span class="str">"myDatabase"</span> }]
+})</pre>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 19. HOT INTERVIEW QUESTIONS -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="hotqs">
+    <div class="section-tag tag-red">19 — Interview Qs</div>
+    <h2>Hot Interview Questions</h2>
+    <p class="section-intro">The most commonly asked questions and model answers — review before every interview.</p>
+
+    <div class="card">
+      <div class="card-title">Q: What is the difference between replication and sharding?</div>
+      <ul class="notes">
+        <li><strong>Replication</strong>: copies the same data to multiple nodes for high availability and fault tolerance. Doesn't increase storage capacity.</li>
+        <li><strong>Sharding</strong>: splits data across multiple shards (each a replica set) for horizontal scaling of storage and write throughput.</li>
+        <li>They are orthogonal — a production cluster uses both (shards that are themselves replica sets).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What is a covered query?</div>
+      <ul class="notes">
+        <li>A query where every field in the filter AND projection is present in the index</li>
+        <li>MongoDB can satisfy the query entirely from the index — zero document reads</li>
+        <li>Verify with <code>explain()</code>: <code>totalDocsExamined: 0</code> confirms a covered query</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: When would you embed vs. reference?</div>
+      <ul class="notes">
+        <li><strong>Embed</strong>: when data is always read together, data is owned (not shared), and the relationship is one-to-few</li>
+        <li><strong>Reference</strong>: when data is shared across documents, updated independently, or the relationship is one-to-many/many-to-many</li>
+        <li>Rule of thumb: "design for your read patterns"</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: How does MongoDB ensure atomicity?</div>
+      <ul class="notes">
+        <li>Single-document operations are always atomic — even updates to embedded arrays</li>
+        <li>Multi-document atomicity requires explicit transactions (v4.0+)</li>
+        <li>MongoDB uses the WiredTiger storage engine with MVCC (Multi-Version Concurrency Control)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What is the aggregation pipeline and why use it over MapReduce?</div>
+      <ul class="notes">
+        <li>The aggregation pipeline is a framework for data transformation via sequential stages</li>
+        <li>More readable, faster, and natively optimized vs. MapReduce (which uses JavaScript)</li>
+        <li>MongoDB deprecated MapReduce in v5.0 — aggregation pipeline is the modern replacement</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: How do you handle many-to-many relationships in MongoDB?</div>
+      <ul class="notes">
+        <li>Option 1: Store array of referenced IDs on one or both sides</li>
+        <li>Option 2: Create a junction collection (like a join table) with references to both entities</li>
+        <li>Option 3: Embed a subset of data (extended reference pattern) if read-heavy</li>
+        <li>Use <code>$lookup</code> in aggregation to join at query time</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What is the WiredTiger storage engine?</div>
+      <ul class="notes">
+        <li>Default storage engine since MongoDB 3.2</li>
+        <li>Provides document-level concurrency control (not collection-level locking like MMAPv1)</li>
+        <li>Supports compression (snappy by default), checkpointing, and journaling</li>
+        <li>Uses MVCC — readers don't block writers and writers don't block readers</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: What causes a hotspot in sharding and how do you avoid it?</div>
+      <ul class="notes">
+        <li>A hotspot occurs when a poor shard key causes all writes to target a single shard</li>
+        <li>Common cause: monotonically increasing shard key (timestamps, ObjectId, auto-increment)</li>
+        <li>Solutions: use a hashed shard key for even distribution, or add a prefix to the key to break monotonicity</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Q: 32-bit system limitation?</div>
+      <ul class="notes">
+        <li>MongoDB does not support 32-bit systems in production</li>
+        <li>32-bit systems are limited to 2GB of addressable memory — insufficient for a database</li>
+      </ul>
+    </div>
+
+    <div class="highlight-box green">✅ Pro tip: In every performance answer, mention using <code>explain("executionStats")</code> to verify your optimizations work. Interviewers love candidates who measure, not assume.</div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 20. ADVANTAGES & DISADVANTAGES -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="advantages">
+    <div class="section-tag tag-green">20 — Pros &amp; Cons</div>
+    <h2>Advantages &amp; Disadvantages</h2>
+    <p class="section-intro">A common opener — know both sides to sound balanced and thorough.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">✅ Advantages</div>
+        <ul class="notes">
+          <li><strong>Flexible schema</strong> — no migrations needed for most changes; documents in the same collection can differ</li>
+          <li><strong>High performance</strong> — fast read/write with indexes; documents stored together means fewer disk seeks</li>
+          <li><strong>Easy horizontal scaling</strong> via sharding across commodity hardware</li>
+          <li><strong>Data replication</strong> — automatic failover with replica sets; high availability out of the box</li>
+          <li><strong>Rich query language</strong> — filters, projections, aggregations, geospatial, text search</li>
+          <li><strong>Native JSON</strong> — natural fit with modern REST/GraphQL APIs and JavaScript stacks</li>
+          <li><strong>Cloud-native (Atlas)</strong> — fully managed with search, vector search, backups, and monitoring</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">❌ Disadvantages</div>
+        <ul class="notes">
+          <li><strong>Higher memory usage</strong> — storing field names in every document adds overhead vs SQL</li>
+          <li><strong>Limited ACID transactions</strong> (historically) — multi-document transactions added in v4.0 but have overhead</li>
+          <li><strong>No native joins</strong> — must use <code>$lookup</code> (aggregation) or handle at application level</li>
+          <li><strong>No foreign key constraints</strong> — referential integrity must be enforced by the application</li>
+          <li><strong>Document size limit</strong> — max 16MB per document (use GridFS for larger files)</li>
+          <li><strong>Poor fit for complex transactions</strong> — traditional RDBMS better for financial/accounting systems</li>
+          <li><strong>Unbounded array growth</strong> — arrays in documents can grow large and hurt performance</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 21. DATA MODELS -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="datamodels">
+    <div class="section-tag tag-purple">21 — Data Models</div>
+    <h2>Data Models in MongoDB</h2>
+    <p class="section-intro">Three core ways to model relationships — interviewers ask which to choose and when.</p>
+
+    <div class="card">
+      <div class="card-title">Document Model (Embedded) <span class="badge badge-g">most common</span></div>
+      <ul class="notes">
+        <li>Related data is stored <strong>inside the same document</strong> as nested fields or arrays</li>
+        <li>Best when data is always read and written together</li>
+        <li>Single document fetch — very fast reads</li>
+      </ul>
+      <div class="code-wrap">
+        <div class="code-label">example — embedded address</div>
+        <pre><span class="cmt">// Address embedded inside user document</span>
+{
+  <span class="prop">_id</span>: ObjectId(<span class="str">"..."</span>),
+  <span class="prop">name</span>: <span class="str">"Priya"</span>,
+  <span class="prop">address</span>: {
+    <span class="prop">city</span>:    <span class="str">"Chennai"</span>,
+    <span class="prop">pincode</span>: <span class="str">"600001"</span>
+  },
+  <span class="prop">hobbies</span>: [<span class="str">"reading"</span>, <span class="str">"sports"</span>]
+}</pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Reference Model (Normalized) <span class="badge badge-a">use for shared data</span></div>
+      <ul class="notes">
+        <li>Documents store a <strong>reference (ObjectId)</strong> to another document in a separate collection</li>
+        <li>Best when data is shared across many documents or updated independently</li>
+        <li>Requires additional queries or <code>$lookup</code> to resolve references</li>
+      </ul>
+      <div class="code-wrap">
+        <div class="code-label">example — reference model</div>
+        <pre><span class="cmt">// Order references a user by _id</span>
+{
+  <span class="prop">_id</span>:    ObjectId(<span class="str">"order1"</span>),
+  <span class="prop">userId</span>: ObjectId(<span class="str">"user1"</span>),  <span class="cmt">← reference</span>
+  <span class="prop">amount</span>: <span class="num">500</span>
+}</pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Hybrid Model <span class="badge badge-b">best of both</span></div>
+      <ul class="notes">
+        <li>Combination of embedded documents and references</li>
+        <li>Embed frequently-accessed fields; reference the rest (Extended Reference Pattern)</li>
+        <li>Example: embed user name and avatar in order document, but reference full user profile by <code>_id</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 22. GRIDFS -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="gridfs">
+    <div class="section-tag tag-amber">22 — GridFS</div>
+    <h2>GridFS</h2>
+    <p class="section-intro">MongoDB's built-in solution for storing files larger than the 16MB document limit.</p>
+
+    <div class="card">
+      <div class="card-title">What is GridFS? <span class="badge badge-a">frequently asked</span></div>
+      <ul class="notes">
+        <li>A specification for storing and retrieving files that exceed MongoDB's 16MB document size limit</li>
+        <li>Splits files into smaller chunks (default 255KB each) and stores them across two collections</li>
+        <li><strong>fs.files</strong> — stores file metadata (filename, size, upload date, content type)</li>
+        <li><strong>fs.chunks</strong> — stores the actual binary file data in chunks</li>
+        <li>Automatically reassembled when retrieved</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Use cases</div>
+      <ul class="notes">
+        <li>Storing images, videos, PDFs, audio files</li>
+        <li>Large documents or reports that exceed 16MB</li>
+        <li>When you want file storage tightly coupled with your MongoDB data (no separate file server)</li>
+        <li>When you need to access portions of large files without loading the whole file</li>
+      </ul>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-label">shell — gridfs via mongofiles CLI</div>
+      <pre><span class="cmt"># Upload a file</span>
+mongofiles -d mydb put myimage.png
+
+<span class="cmt"># Download a file</span>
+mongofiles -d mydb get myimage.png
+
+<span class="cmt"># List all stored files</span>
+mongofiles -d mydb list</pre>
+    </div>
+
+    <div class="highlight-box">⚠ For most use cases with modern cloud deployments, dedicated object storage (AWS S3, GCS) is preferred over GridFS. Use GridFS when you want everything in one place or need MongoDB's replication/sharding to apply to files too.</div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 23. MONGODB COMPASS -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="compass">
+    <div class="section-tag tag-blue">23 — Compass</div>
+    <h2>MongoDB Compass</h2>
+    <p class="section-intro">The official GUI tool for MongoDB — useful to know for non-CLI tasks.</p>
+
+    <div class="card">
+      <div class="card-title">What is MongoDB Compass?</div>
+      <ul class="notes">
+        <li>Official graphical user interface (GUI) for MongoDB — free to download</li>
+        <li>Allows you to explore and interact with your data without writing shell commands</li>
+        <li>Available on Windows, macOS, and Linux</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Key features</div>
+      <ul class="notes">
+        <li><strong>Schema visualization</strong> — see field types, distributions, and document structure at a glance</li>
+        <li><strong>Query builder</strong> — build and run queries with a visual interface</li>
+        <li><strong>Aggregation editor</strong> — build aggregation pipelines stage by stage with live preview</li>
+        <li><strong>Index management</strong> — create, view, and drop indexes visually</li>
+        <li><strong>Import / Export</strong> — import JSON/CSV data and export collections</li>
+        <li><strong>Explain plan</strong> — visualize query execution plans and index usage</li>
+        <li><strong>Real-time performance</strong> — monitor server metrics (ops/sec, memory, connections)</li>
+        <li><strong>Embedded MongoDB Shell</strong> — run shell commands directly inside Compass</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 24. BACKUP & RESTORE -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="backup">
+    <div class="section-tag tag-red">24 — Backup &amp; Restore</div>
+    <h2>Backup &amp; Restore</h2>
+    <p class="section-intro">Essential for DBA and backend roles — know all three backup strategies.</p>
+
+    <div class="card">
+      <div class="card-title">mongodump / mongorestore <span class="badge badge-a">most asked</span></div>
+      <ul class="notes">
+        <li><strong>mongodump</strong>: exports data from MongoDB to BSON files on disk</li>
+        <li><strong>mongorestore</strong>: restores data from those BSON dump files back into MongoDB</li>
+        <li>Works at database or collection level; supports filtering with <code>--query</code></li>
+        <li>Not suitable for point-in-time recovery on live busy systems — use Atlas or oplog-based backup instead</li>
+      </ul>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-label">shell — backup and restore</div>
+      <pre><span class="cmt"># Dump entire database</span>
+mongodump --db mydb --out /backup/
+
+<span class="cmt"># Dump a specific collection</span>
+mongodump --db mydb --collection users --out /backup/
+
+<span class="cmt"># Restore a database</span>
+mongorestore --db mydb /backup/mydb/
+
+<span class="cmt"># Export to JSON (mongoexport)</span>
+mongoexport --db mydb --collection users --out users.json
+
+<span class="cmt"># Import from JSON (mongoimport)</span>
+mongoimport --db mydb --collection users --file users.json</pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Backup strategies</div>
+      <ul class="notes">
+        <li><strong>mongodump / mongorestore</strong> — simple file-based backups; good for small to medium databases</li>
+        <li><strong>Replica set snapshots</strong> — take filesystem-level snapshot of a secondary node (no impact on primary)</li>
+        <li><strong>MongoDB Atlas automatic backups</strong> — managed continuous backups with point-in-time recovery (PITR); recommended for production</li>
+        <li><strong>Ops Manager / Cloud Manager</strong> — enterprise backup solution with incremental backups using the oplog</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 25. MONGOOSE -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="mongoose">
+    <div class="section-tag tag-green">25 — Mongoose</div>
+    <h2>Mongoose (ODM for Node.js)</h2>
+    <p class="section-intro">Asked in full-stack and Node.js interviews — know what Mongoose adds over the native driver.</p>
+
+    <div class="card">
+      <div class="card-title">What is Mongoose? <span class="badge badge-g">Node.js interviews</span></div>
+      <ul class="notes">
+        <li>Mongoose is an <strong>Object Document Mapper (ODM)</strong> library for MongoDB and Node.js</li>
+        <li>Provides a schema-based solution to model your application data</li>
+        <li>Adds structure on top of MongoDB's flexible schema — great for team projects</li>
+        <li>Install: <code>npm install mongoose</code></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Advantages over native MongoDB driver</div>
+      <ul class="notes">
+        <li><strong>Schema definition</strong> — define the shape of documents with field types, defaults, and constraints</li>
+        <li><strong>Data validation</strong> — automatically validates data before saving (required, min, max, enum, custom validators)</li>
+        <li><strong>Easy queries</strong> — chainable query API: <code>User.find().where('age').gt(18).limit(10)</code></li>
+        <li><strong>Middleware (hooks)</strong> — pre/post hooks for save, remove, validate, etc.</li>
+        <li><strong>Virtuals</strong> — computed properties not stored in MongoDB</li>
+        <li><strong>Population</strong> — auto-resolve referenced documents (like a controlled <code>$lookup</code>)</li>
+      </ul>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-label">javascript — mongoose example</div>
+      <pre><span class="kw">const</span> mongoose = <span class="fn">require</span>(<span class="str">'mongoose'</span>)
+
+<span class="cmt">// Connect</span>
+<span class="kw">await</span> mongoose.<span class="fn">connect</span>(<span class="str">'mongodb://localhost:27017/mydb'</span>)
+
+<span class="cmt">// Define schema</span>
+<span class="kw">const</span> userSchema = <span class="kw">new</span> mongoose.<span class="fn">Schema</span>({
+  <span class="prop">name</span>:  { <span class="prop">type</span>: String,  <span class="prop">required</span>: <span class="kw">true</span> },
+  <span class="prop">email</span>: { <span class="prop">type</span>: String,  <span class="prop">unique</span>: <span class="kw">true</span> },
+  <span class="prop">age</span>:   { <span class="prop">type</span>: Number,  <span class="prop">min</span>: <span class="num">0</span>, <span class="prop">max</span>: <span class="num">120</span> },
+  <span class="prop">createdAt</span>: { <span class="prop">type</span>: Date, <span class="prop">default</span>: Date.now }
+})
+
+<span class="cmt">// Create model</span>
+<span class="kw">const</span> User = mongoose.<span class="fn">model</span>(<span class="str">'User'</span>, userSchema)
+
+<span class="cmt">// Create, query, update, delete</span>
+<span class="kw">const</span> user = <span class="kw">await</span> User.<span class="fn">create</span>({ <span class="prop">name</span>: <span class="str">"Arjun"</span>, <span class="prop">email</span>: <span class="str">"a@x.com"</span>, <span class="prop">age</span>: <span class="num">28</span> })
+<span class="kw">const</span> users = <span class="kw">await</span> User.<span class="fn">find</span>({ <span class="prop">age</span>: { <span class="op">$gt</span>: <span class="num">18</span> } })
+<span class="kw">await</span> User.<span class="fn">updateOne</span>({ <span class="prop">_id</span>: user._id }, { <span class="op">$set</span>: { <span class="prop">age</span>: <span class="num">29</span> } })
+<span class="kw">await</span> User.<span class="fn">deleteOne</span>({ <span class="prop">_id</span>: user._id })</pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Mongoose vs native driver — when to use which</div>
+      <ul class="notes">
+        <li>Use <strong>Mongoose</strong>: when building Node.js apps, need validation, team project with defined schemas</li>
+        <li>Use <strong>native driver</strong>: microservices needing minimal overhead, or when full schema flexibility is needed</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 26. NOSQL ALTERNATIVES -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="nosql-alts">
+    <div class="section-tag tag-blue">26 — Alternatives</div>
+    <h2>NoSQL Database Alternatives</h2>
+    <p class="section-intro">Know the landscape — interviewers sometimes ask why MongoDB over alternatives.</p>
+
+    <table class="compare-table">
+      <thead><tr><th>Database</th><th>Type</th><th>Provider</th><th>Best For</th></tr></thead>
+      <tbody>
+        <tr><td>MongoDB</td><td>Document</td><td>MongoDB Inc / Atlas</td><td>General-purpose, flexible documents, JSON APIs</td></tr>
+        <tr><td>Amazon DynamoDB</td><td>Key-Value + Document</td><td>AWS (managed)</td><td>Serverless apps, AWS ecosystem, massive scale</td></tr>
+        <tr><td>Firebase Firestore</td><td>Document</td><td>Google Cloud (managed)</td><td>Mobile/web apps, real-time sync, Google ecosystem</td></tr>
+        <tr><td>Apache CouchDB</td><td>Document</td><td>Apache (open source)</td><td>Offline-first apps, sync-friendly, REST API built-in</td></tr>
+        <tr><td>Redis</td><td>Key-Value / Cache</td><td>Redis Ltd / AWS</td><td>Caching, sessions, pub/sub, leaderboards</td></tr>
+        <tr><td>Cassandra</td><td>Wide-Column</td><td>Apache / DataStax</td><td>Time-series, IoT, extremely high write throughput</td></tr>
+        <tr><td>Elasticsearch</td><td>Search Engine</td><td>Elastic</td><td>Full-text search, log analytics, observability</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- 27. UTILITY FUNCTIONS -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="utility-fns">
+    <div class="section-tag tag-amber">27 — Utility Functions</div>
+    <h2>Useful Shell Commands &amp; Functions</h2>
+    <p class="section-intro">Quick-reference for common shell operations — handy for practical rounds.</p>
+
+    <h3>Database &amp; Collection management</h3>
+    <div class="code-wrap">
+      <div class="code-label">shell</div>
+      <pre><span class="cmt">// Switch to (or create) a database</span>
+<span class="kw">use</span> mydatabase
+
+<span class="cmt">// Show all databases</span>
+<span class="fn">show dbs</span>
+
+<span class="cmt">// Show all collections in current DB</span>
+<span class="fn">show collections</span>
+
+<span class="cmt">// Drop the entire current database</span>
+<span class="fn">db.dropDatabase</span>()
+
+<span class="cmt">// Create a collection explicitly</span>
+<span class="fn">db.createCollection</span>(<span class="str">"users"</span>)
+
+<span class="cmt">// Drop a collection (removes all documents + indexes)</span>
+<span class="fn">db.users.drop</span>()
+
+<span class="cmt">// Rename a collection</span>
+<span class="fn">db.users.renameCollection</span>(<span class="str">"customers"</span>)
+
+<span class="cmt">// Count documents in a collection</span>
+<span class="fn">db.users.countDocuments</span>()
+<span class="fn">db.users.countDocuments</span>({ <span class="prop">active</span>: <span class="kw">true</span> })
+
+<span class="cmt">// Get collection stats (size, index count, etc.)</span>
+<span class="fn">db.users.stats</span>()
+
+<span class="cmt">// List all indexes on a collection</span>
+<span class="fn">db.users.getIndexes</span>()
+
+<span class="cmt">// Drop a specific index</span>
+<span class="fn">db.users.dropIndex</span>(<span class="str">"email_1"</span>)
+
+<span class="cmt">// Drop all indexes (except _id)</span>
+<span class="fn">db.users.dropIndexes</span>()</pre>
+    </div>
+
+    <h3>Important functions summary</h3>
+    <table class="compare-table">
+      <thead><tr><th>Function</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><code>db.collection.drop()</code></td><td>Remove a collection and all its documents</td></tr>
+        <tr><td><code>db.collection.deleteMany({})</code></td><td>Delete all documents but keep the collection</td></tr>
+        <tr><td><code>db.dropDatabase()</code></td><td>Delete the entire current database</td></tr>
+        <tr><td><code>db.collection.renameCollection("new")</code></td><td>Rename a collection</td></tr>
+        <tr><td><code>db.collection.countDocuments()</code></td><td>Count documents with optional filter</td></tr>
+        <tr><td><code>db.collection.distinct("field")</code></td><td>Get unique values of a field</td></tr>
+        <tr><td><code>db.collection.findOneAndUpdate()</code></td><td>Atomically find and update, returns document</td></tr>
+        <tr><td><code>db.collection.bulkWrite([])</code></td><td>Batch multiple write operations efficiently</td></tr>
+        <tr><td><code>db.collection.watch()</code></td><td>Open a change stream on a collection</td></tr>
+        <tr><td><code>db.serverStatus()</code></td><td>Returns server diagnostics (connections, memory, ops)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>$all — array operator (from query operators)</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript — $all</div>
+      <pre><span class="cmt">// $all — document must contain ALL specified array elements</span>
+<span class="fn">db.users.find</span>({
+  <span class="prop">hobbies</span>: { <span class="op">$all</span>: [<span class="str">"reading"</span>, <span class="str">"sports"</span>] }
+})
+<span class="cmt">// Returns users who have BOTH "reading" AND "sports" in their hobbies array</span>
+<span class="cmt">// (order doesn't matter, document can have additional elements)</span></pre>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const links = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.getAttribute('id');
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
