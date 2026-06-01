@@ -690,6 +690,85 @@
     </div>
   </section>
 
+
+    <!-- ══════════════════════════════════════ -->
+  <!-- 27. UTILITY FUNCTIONS -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="utility-fns">
+    <div class="section-tag tag-amber">27 — Utility Functions</div>
+    <h2>Useful Shell Commands &amp; Functions</h2>
+    <p class="section-intro">Quick-reference for common shell operations — handy for practical rounds.</p>
+
+    <h3>Database &amp; Collection management</h3>
+    <div class="code-wrap">
+      <div class="code-label">shell</div>
+      <pre><span class="cmt">// Switch to (or create) a database</span>
+<span class="kw">use</span> mydatabase
+
+<span class="cmt">// Show all databases</span>
+<span class="fn">show dbs</span>
+
+<span class="cmt">// Show all collections in current DB</span>
+<span class="fn">show collections</span>
+
+<span class="cmt">// Drop the entire current database</span>
+<span class="fn">db.dropDatabase</span>()
+
+<span class="cmt">// Create a collection explicitly</span>
+<span class="fn">db.createCollection</span>(<span class="str">"users"</span>)
+
+<span class="cmt">// Drop a collection (removes all documents + indexes)</span>
+<span class="fn">db.users.drop</span>()
+
+<span class="cmt">// Rename a collection</span>
+<span class="fn">db.users.renameCollection</span>(<span class="str">"customers"</span>)
+
+<span class="cmt">// Count documents in a collection</span>
+<span class="fn">db.users.countDocuments</span>()
+<span class="fn">db.users.countDocuments</span>({ <span class="prop">active</span>: <span class="kw">true</span> })
+
+<span class="cmt">// Get collection stats (size, index count, etc.)</span>
+<span class="fn">db.users.stats</span>()
+
+<span class="cmt">// List all indexes on a collection</span>
+<span class="fn">db.users.getIndexes</span>()
+
+<span class="cmt">// Drop a specific index</span>
+<span class="fn">db.users.dropIndex</span>(<span class="str">"email_1"</span>)
+
+<span class="cmt">// Drop all indexes (except _id)</span>
+<span class="fn">db.users.dropIndexes</span>()</pre>
+    </div>
+
+    <h3>Important functions summary</h3>
+    <table class="compare-table">
+      <thead><tr><th>Function</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><code>db.collection.drop()</code></td><td>Remove a collection and all its documents</td></tr>
+        <tr><td><code>db.collection.deleteMany({})</code></td><td>Delete all documents but keep the collection</td></tr>
+        <tr><td><code>db.dropDatabase()</code></td><td>Delete the entire current database</td></tr>
+        <tr><td><code>db.collection.renameCollection("new")</code></td><td>Rename a collection</td></tr>
+        <tr><td><code>db.collection.countDocuments()</code></td><td>Count documents with optional filter</td></tr>
+        <tr><td><code>db.collection.distinct("field")</code></td><td>Get unique values of a field</td></tr>
+        <tr><td><code>db.collection.findOneAndUpdate()</code></td><td>Atomically find and update, returns document</td></tr>
+        <tr><td><code>db.collection.bulkWrite([])</code></td><td>Batch multiple write operations efficiently</td></tr>
+        <tr><td><code>db.collection.watch()</code></td><td>Open a change stream on a collection</td></tr>
+        <tr><td><code>db.serverStatus()</code></td><td>Returns server diagnostics (connections, memory, ops)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>$all — array operator (from query operators)</h3>
+    <div class="code-wrap">
+      <div class="code-label">javascript — $all</div>
+      <pre><span class="cmt">// $all — document must contain ALL specified array elements</span>
+<span class="fn">db.users.find</span>({
+  <span class="prop">hobbies</span>: { <span class="op">$all</span>: [<span class="str">"reading"</span>, <span class="str">"sports"</span>] }
+})
+<span class="cmt">// Returns users who have BOTH "reading" AND "sports" in their hobbies array</span>
+<span class="cmt">// (order doesn't matter, document can have additional elements)</span></pre>
+    </div>
+  </section>
+
   <!-- ══════════════════════════════════════ -->
   <!-- 6. QUERY OPERATORS -->
   <!-- ══════════════════════════════════════ -->
@@ -1738,84 +1817,6 @@ mongoimport --db mydb --collection users --file users.json</pre>
         <tr><td>Elasticsearch</td><td>Search Engine</td><td>Elastic</td><td>Full-text search, log analytics, observability</td></tr>
       </tbody>
     </table>
-  </section>
-
-  <!-- ══════════════════════════════════════ -->
-  <!-- 27. UTILITY FUNCTIONS -->
-  <!-- ══════════════════════════════════════ -->
-  <section id="utility-fns">
-    <div class="section-tag tag-amber">27 — Utility Functions</div>
-    <h2>Useful Shell Commands &amp; Functions</h2>
-    <p class="section-intro">Quick-reference for common shell operations — handy for practical rounds.</p>
-
-    <h3>Database &amp; Collection management</h3>
-    <div class="code-wrap">
-      <div class="code-label">shell</div>
-      <pre><span class="cmt">// Switch to (or create) a database</span>
-<span class="kw">use</span> mydatabase
-
-<span class="cmt">// Show all databases</span>
-<span class="fn">show dbs</span>
-
-<span class="cmt">// Show all collections in current DB</span>
-<span class="fn">show collections</span>
-
-<span class="cmt">// Drop the entire current database</span>
-<span class="fn">db.dropDatabase</span>()
-
-<span class="cmt">// Create a collection explicitly</span>
-<span class="fn">db.createCollection</span>(<span class="str">"users"</span>)
-
-<span class="cmt">// Drop a collection (removes all documents + indexes)</span>
-<span class="fn">db.users.drop</span>()
-
-<span class="cmt">// Rename a collection</span>
-<span class="fn">db.users.renameCollection</span>(<span class="str">"customers"</span>)
-
-<span class="cmt">// Count documents in a collection</span>
-<span class="fn">db.users.countDocuments</span>()
-<span class="fn">db.users.countDocuments</span>({ <span class="prop">active</span>: <span class="kw">true</span> })
-
-<span class="cmt">// Get collection stats (size, index count, etc.)</span>
-<span class="fn">db.users.stats</span>()
-
-<span class="cmt">// List all indexes on a collection</span>
-<span class="fn">db.users.getIndexes</span>()
-
-<span class="cmt">// Drop a specific index</span>
-<span class="fn">db.users.dropIndex</span>(<span class="str">"email_1"</span>)
-
-<span class="cmt">// Drop all indexes (except _id)</span>
-<span class="fn">db.users.dropIndexes</span>()</pre>
-    </div>
-
-    <h3>Important functions summary</h3>
-    <table class="compare-table">
-      <thead><tr><th>Function</th><th>Action</th></tr></thead>
-      <tbody>
-        <tr><td><code>db.collection.drop()</code></td><td>Remove a collection and all its documents</td></tr>
-        <tr><td><code>db.collection.deleteMany({})</code></td><td>Delete all documents but keep the collection</td></tr>
-        <tr><td><code>db.dropDatabase()</code></td><td>Delete the entire current database</td></tr>
-        <tr><td><code>db.collection.renameCollection("new")</code></td><td>Rename a collection</td></tr>
-        <tr><td><code>db.collection.countDocuments()</code></td><td>Count documents with optional filter</td></tr>
-        <tr><td><code>db.collection.distinct("field")</code></td><td>Get unique values of a field</td></tr>
-        <tr><td><code>db.collection.findOneAndUpdate()</code></td><td>Atomically find and update, returns document</td></tr>
-        <tr><td><code>db.collection.bulkWrite([])</code></td><td>Batch multiple write operations efficiently</td></tr>
-        <tr><td><code>db.collection.watch()</code></td><td>Open a change stream on a collection</td></tr>
-        <tr><td><code>db.serverStatus()</code></td><td>Returns server diagnostics (connections, memory, ops)</td></tr>
-      </tbody>
-    </table>
-
-    <h3>$all — array operator (from query operators)</h3>
-    <div class="code-wrap">
-      <div class="code-label">javascript — $all</div>
-      <pre><span class="cmt">// $all — document must contain ALL specified array elements</span>
-<span class="fn">db.users.find</span>({
-  <span class="prop">hobbies</span>: { <span class="op">$all</span>: [<span class="str">"reading"</span>, <span class="str">"sports"</span>] }
-})
-<span class="cmt">// Returns users who have BOTH "reading" AND "sports" in their hobbies array</span>
-<span class="cmt">// (order doesn't matter, document can have additional elements)</span></pre>
-    </div>
   </section>
 
 </main>
